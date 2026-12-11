@@ -24,6 +24,12 @@ except ImportError:
     # Models may not be available in all environments
     pass
 
+try:
+    from . import instinct_reranker
+except ImportError:
+    # Instinct is optional and must not affect other model registrations.
+    pass
+
 __all__ = [
     'ModelRegistry',
     'registry',
