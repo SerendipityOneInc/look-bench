@@ -9,12 +9,15 @@
 [![Model](https://img.shields.io/badge/🤗-GR--Lite-orange.svg)](https://huggingface.co/srpone/gr-lite)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.31002-b31b1b.svg)](https://arxiv.org/abs/2609.31002)
 [![Models](https://img.shields.io/badge/🤗-ZooWork--ShopRanker-orange.svg)](https://huggingface.co/collections/srpone/rerankers-in-e-commerce-69c4a9acb3eb3f8284d6c0c8)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.00868-b31b1b.svg)](https://arxiv.org/abs/2612.00868)
+[![Models](https://img.shields.io/badge/🤗-ZooWork--Instinct--Reranker-orange.svg)](https://huggingface.co/collections/srpone/zoowork-instinct-reranker-6afa7412c0f1dc548bbf02be)
 [![ZooWork](https://img.shields.io/badge/ZooWork-zoowork.ai-ff6a00)](https://zoowork.ai/)
 
 **LookBench** is a live, holistic, and challenging benchmark for fashion image retrieval in real e-commerce settings. This repository provides the official evaluation code and model implementations.
 
 ## 📰 News
 
+- **[2026-12]** [ZooWork-Instinct-Reranker](https://serendipityoneinc.github.io/look-bench-page/instinct-reranker.html) (0.8B / 2B / 4B), open generalist rerankers that also decide which documents to keep — highest average among rerankers of each size over nine reranking benchmarks, including ShopRank — [paper](https://arxiv.org/abs/2612.00868), [models](https://huggingface.co/collections/srpone/zoowork-instinct-reranker-6afa7412c0f1dc548bbf02be), [code](https://github.com/SerendipityOneInc/instinct-reranker)
 - **[2026-09]** New [ShopRank-Bench](https://serendipityoneinc.github.io/look-bench-page/shoprank-bench.html) reranking track and the [ZooWork-ShopRanker](https://huggingface.co/collections/srpone/rerankers-in-e-commerce-69c4a9acb3eb3f8284d6c0c8) reranker family (0.6B / 4B / 8B) — [paper](https://arxiv.org/abs/2609.31002) released on arXiv
 - **[2026-01]** [LookBench](https://arxiv.org/abs/2601.14706) paper released on arXiv
 - **[2026-01]** [GR-Lite](https://huggingface.co/srpone/gr-lite) open-source model released
@@ -56,7 +59,7 @@ measures sensitivity to serialization rather than a difference in labels.
 | Image retrieval | query image → gallery | Recall@K, MRR, NDCG, MAP | 4 subsets |
 | **ShopRank-Bench** | query + two candidates → preferred | Pairwise accuracy, by tier | 10,511 pairs / 2,991 queries |
 
-- 🤗 Dataset: [srpone/zoowork-shoprank-bench](https://huggingface.co/datasets/srpone/zoowork-shoprank-bench) _(release pending)_
+- 🤗 Dataset: [srpone/zoowork-shoprank-bench](https://huggingface.co/datasets/srpone/zoowork-shoprank-bench)
 - 📄 Paper: [ZooWork-ShopRanker: An Open, Preference-Aligned E-Commerce Reranker](https://arxiv.org/abs/2609.31002)
 - 🤗 Models: [ZooWork-ShopRanker (0.6B / 4B / 8B)](https://huggingface.co/collections/srpone/rerankers-in-e-commerce-69c4a9acb3eb3f8284d6c0c8)
 - 🏆 Leaderboard: [ShopRank-Bench track page](https://serendipityoneinc.github.io/look-bench-page/shoprank-bench.html)
@@ -79,6 +82,18 @@ print(results["pairwise_accuracy"], results["pairwise_accuracy_gold"])
 ```
 
 Reranking needs one extra dependency: `pip install look-bench[reranking]`.
+
+### Related release: ZooWork-Instinct-Reranker
+
+[ZooWork-Instinct-Reranker](https://github.com/SerendipityOneInc/instinct-reranker) (0.8B / 2B / 4B) is a generalist
+reranker and decision model: `P(yes)` ranks candidates and `P(yes) >= 0.5` selects which documents to keep, with one
+threshold for every task. It is evaluated on nine reranking benchmark families, ShopRank among them, and on decision
+tasks; results are on the [Instinct-Reranker page](https://serendipityoneinc.github.io/look-bench-page/instinct-reranker.html).
+Its scorer ships as a separate package (`pip install instinct-reranker`); this harness does not load it yet.
+
+- 📄 Paper: [Instinct-Reranker: From Ranking to Decisions in Retrieval](https://arxiv.org/abs/2612.00868)
+- 🤗 Models: [ZooWork-Instinct-Reranker (0.8B / 2B / 4B)](https://huggingface.co/collections/srpone/zoowork-instinct-reranker-6afa7412c0f1dc548bbf02be)
+- 💻 Code: [SerendipityOneInc/instinct-reranker](https://github.com/SerendipityOneInc/instinct-reranker)
 
 ## 🚀 Quick Start
 
@@ -467,6 +482,18 @@ If you use the ShopRank-Bench reranking track or the ZooWork-ShopRanker models, 
   journal = {arXiv preprint arXiv:2609.31002},
   year    = {2026},
   url     = {https://arxiv.org/abs/2609.31002}
+}
+```
+
+If you use the ZooWork-Instinct-Reranker models, please cite:
+
+```bibtex
+@article{xue2026instinct,
+  title   = {Instinct-Reranker: From Ranking to Decisions in Retrieval},
+  author  = {Xue, Siqiao and Zhang, Zexian and Hu, Ning},
+  journal = {arXiv preprint arXiv:2612.00868},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.00868}
 }
 ```
 
