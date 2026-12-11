@@ -40,6 +40,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+instinct = ["instinct-reranker>=0.1.0"]
 dev = [
     "pytest>=7.3.0",
     "black>=23.3.0",
