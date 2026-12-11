@@ -89,7 +89,12 @@ Reranking needs one extra dependency: `pip install look-bench[reranking]`.
 reranker and decision model: `P(yes)` ranks candidates and `P(yes) >= 0.5` selects which documents to keep, with one
 threshold for every task. It is evaluated on nine reranking benchmark families, ShopRank among them, and on decision
 tasks; results are on the [Instinct-Reranker page](https://serendipityoneinc.github.io/look-bench-page/instinct-reranker.html).
-Its scorer ships as a separate package (`pip install instinct-reranker`); this harness does not load it yet.
+LookBench loads it as the `instinct-reranker` reranker, which wraps the official scorer package
+(`pip install "look-bench[instinct]"`, needs `transformers>=5.12`). To score it on ShopRank-Bench:
+
+```bash
+python evaluate.py --model srpone/zoowork-instinct-reranker-4b --reranker instinct-reranker
+```
 
 - 📄 Paper: [Instinct-Reranker: From Ranking to Decisions in Retrieval](https://arxiv.org/abs/2612.00868)
 - 🤗 Models: [ZooWork-Instinct-Reranker (0.8B / 2B / 4B)](https://huggingface.co/collections/srpone/zoowork-instinct-reranker-6afa7412c0f1dc548bbf02be)
@@ -283,6 +288,7 @@ embedding, so they register through `BaseReranker` instead of `BaseModel`:
 | Model | Architecture | Scoring | Adapter |
 |-------|--------------|---------|---------|
 | **Qwen3-Reranker** | Causal LM cross-encoder | P("yes") vs P("no") at final position | optional LoRA |
+| **Instinct-Reranker** | Causal LM cross-encoder (Qwen3.5) | P(yes \| yes or no), official `instinct_reranker` scorer | none (merged weights) |
 
 ## ⚙️ Configuration
 
