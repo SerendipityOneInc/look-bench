@@ -472,7 +472,7 @@ If you use LookBench in your research, please cite:
 ```bibtex
 @article{gao2026lookbench,
   title={LookBench: A Live and Holistic Open Benchmark for Fashion Image Retrieval}, 
-  author={Chao Gao and Siqiao Xue and Yimin Peng and Jiwen Fu and Tingyi Gu and Shanshan Li and Fan Zhou},
+  author={Chao Gao and Siqiao Xue and Jiwen Fu and Tingyi Gu and Shanshan Li and Fan Zhou},
   year={2026},
   url={https://arxiv.org/abs/2601.14706}, 
   journal={arXiv preprint arXiv:2601.14706},
